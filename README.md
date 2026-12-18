@@ -40,6 +40,7 @@
 | 🃏 Oma dashboard-kortti, joka asentuu integraation mukana | ✅ |
 | 🏷️ Kortissa jokainen kalenteri omalla rivillään pienen kuvakkeen kanssa | ✅ |
 | 🔄 Päivitys heti keskiyön jälkeen | ✅ |
+| 🔔 Valmiit automaatiopohjat: päivän nimipäivät, tutun nimipäivä ja liputuspäivä | ✅ |
 
 ## API-avaimen hankkiminen
 
@@ -147,6 +148,20 @@ Kun valittuna on useampi kalenteri, kortti näyttää jokaisen kalenterin nimet 
 
 Kortti löytää integraation entiteetit itse. Se näyttää tämän päivän ja huomisen nimet sekä liputus- ja juhlapäivän, kun sellainen on. Teksti on suomeksi, ruotsiksi tai englanniksi käyttöliittymän kielen mukaan. Kuva kortista on [yllä](#mitä-integraatio-tekee).
 
+## Valmiit automaatiot (blueprintit)
+
+Kolme valmista automaatiopohjaa. Tuo pohja napista, valitse **Luo automaatio** ja täytä kentät. Ilmoitus lähetetään puhelimeen, jossa on Home Assistant -sovellus.
+
+| Blueprint | Mitä se tekee | Asetukset | Tuo |
+|---|---|---|---|
+| **Päivän nimipäivät ilmoituksena** | Kertoo valittuna kellonaikana päivän nimipäivät ja halutessasi myös huomisen | Kellonaika, kalenterit (esim. vain ihmiset tai vain lemmikit), huomisen nimet mukaan, otsikko, laite | [![Tuo blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FPilcQ%2Fha-nimipaivat%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fnimipaivat%2Fdaily_name_days.yaml) |
+| **Muistutus tutun nimipäivästä** | Muistuttaa, kun jollakin antamistasi nimistä on nimipäivä | Nimet pilkulla eroteltuina (esim. `Jukka, Maija, Musti`), muistutus nimipäivänä, edellisenä päivänä tai molempina, kellonaika, laite | [![Tuo blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FPilcQ%2Fha-nimipaivat%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fnimipaivat%2Fname_day_reminder.yaml) |
+| **Liputuspäivän muistutus** | Muistuttaa aamulla, kun tänään liputetaan | Kellonaika, laite | [![Tuo blueprint](https://my.home-assistant.io/badges/blueprint_import.svg)](https://my.home-assistant.io/redirect/blueprint_import/?blueprint_url=https%3A%2F%2Fgithub.com%2FPilcQ%2Fha-nimipaivat%2Fblob%2Fmain%2Fblueprints%2Fautomation%2Fnimipaivat%2Fflag_day.yaml) |
+
+Päivän nimipäivät -pohjassa valittujen kalenterien pitää olla valittuina myös integraation asetuksissa. Tutun nimipäivän muistutus etsii nimeä kaikista integraatiossa valituista kalentereista, eivätkä isot ja pienet kirjaimet haittaa.
+
+Jos haluat ilmoituksen muualle kuin puhelimeen, tee automaatio itse [alla olevien esimerkkien](#esimerkkiautomaatio) pohjalta.
+
 ## Esimerkkiautomaatio
 
 Ilmoitus aamulla, kenellä on nimipäivä:
@@ -215,7 +230,7 @@ Virheilmoitukseen voi liittää diagnostiikan: integraatiomerkinnän valikko (�
 
 ## In English
 
-Nimipäivät shows today's and tomorrow's Finnish name days (Finnish, Finland-Swedish, Sámi, Orthodox, historical, and pet calendars), plus binary sensors for flag days and public holidays. Data comes from the official University of Helsinki Almanac Office API. **Each installation needs its own free API key**, which you request from the [Almanac Office](https://almanakka.helsinki.fi/en/name-days/name-day-interface). The name lists are copyrighted, so the integration bundles no list and fetches only today and tomorrow. Add it under **Settings → Devices & services → Add integration → Nimipäivät**. A dashboard card (`custom:nimipaiva-card`) is bundled with the integration.
+Nimipäivät shows today's and tomorrow's Finnish name days (Finnish, Finland-Swedish, Sámi, Orthodox, historical, and pet calendars), plus binary sensors for flag days and public holidays. Data comes from the official University of Helsinki Almanac Office API. **Each installation needs its own free API key**, which you request from the [Almanac Office](https://almanakka.helsinki.fi/en/name-days/name-day-interface). The name lists are copyrighted, so the integration bundles no list and fetches only today and tomorrow. Add it under **Settings → Devices & services → Add integration → Nimipäivät**. A dashboard card (`custom:nimipaiva-card`) is bundled with the integration, and three automation blueprints (daily name days, a reminder for chosen names, flag day) can be imported from the README.
 
 ## Kehitys
 

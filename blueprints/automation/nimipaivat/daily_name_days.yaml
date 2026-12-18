@@ -1,0 +1,121 @@
+blueprint:
+  name: "Nimipäivät: päivän nimipäivät ilmoituksena"
+  description: >
+    Lähettää valittuna kellonaikana ilmoituksen päivän nimipäivistä, ja halutessasi myös huomisen.
+    Voit valita, mitkä kalenterit ilmoitukseen otetaan. Kalenterin pitää olla valittuna myös
+    Nimipäivät-integraation asetuksissa.
+
+    Sends a daily notification with today's (and optionally tomorrow's) Finnish name days.
+  domain: automation
+  author: PilcQ
+  source_url: https://github.com/PilcQ/ha-nimipaivat/blob/main/blueprints/automation/nimipaivat/daily_name_days.yaml
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    today_sensor:
+      name: Tämän päivän nimipäivät / Today's name days
+      selector:
+        entity:
+          filter:
+            - integration: nimipaivat
+              domain: sensor
+    tomorrow_sensor:
+      name: Huomisen nimipäivät / Tomorrow's name days
+      description: Tarvitaan vain, jos huomisen nimet otetaan mukaan.
+      default: ""
+      selector:
+        entity:
+          filter:
+            - integration: nimipaivat
+              domain: sensor
+    include_tomorrow:
+      name: Myös huomisen nimet / Include tomorrow
+      default: false
+      selector:
+        boolean: {}
+    calendars:
+      name: Kalenterit / Calendars
+      default: [suomi]
+      selector:
+        select:
+          multiple: true
+          options:
+            - label: Suomalainen / Finnish
+              value: suomi
+            - label: Suomenruotsalainen / Finland-Swedish
+              value: ruotsi
+            - label: Saamelainen / Sámi
+              value: saame
+            - label: Ortodoksinen / Orthodox
+              value: ortod
+            - label: Historialliset nimet / Historical names
+              value: historiallinen
+            - label: Koirat / Dogs
+              value: koira
+            - label: Kissat / Cats
+              value: kissa
+            - label: Hevoset / Horses
+              value: hevonen
+    notify_time:
+      name: Kellonaika / Time
+      default: "07:30:00"
+      selector:
+        time: {}
+    notify_device:
+      name: Ilmoitettava laite / Device to notify
+      description: Laitteessa pitää olla Home Assistant -sovellus.
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+    title:
+      name: Otsikko / Title
+      default: Nimipäivät
+      selector:
+        text: {}
+
+mode: single
+
+triggers:
+  - trigger: time
+    at: !input notify_time
+
+variables:
+  today_sensor: !input today_sensor
+  tomorrow_sensor: !input tomorrow_sensor
+  include_tomorrow: !input include_tomorrow
+  calendars: !input calendars
+  names_today: >-
+    {% set ns = namespace(names=[]) %}
+    {% for calendar in calendars %}
+      {% for name in state_attr(today_sensor, calendar) or [] %}
+        {% if name not in ns.names %}{% set ns.names = ns.names + [name] %}{% endif %}
+      {% endfor %}
+    {% endfor %}
+    {{ ns.names | join(', ') }}
+  names_tomorrow: >-
+    {% set ns = namespace(names=[]) %}
+    {% if include_tomorrow and tomorrow_sensor %}
+      {% for calendar in calendars %}
+        {% for name in state_attr(tomorrow_sensor, calendar) or [] %}
+          {% if name not in ns.names %}{% set ns.names = ns.names + [name] %}{% endif %}
+        {% endfor %}
+      {% endfor %}
+    {% endif %}
+    {{ ns.names | join(', ') }}
+  message: >-
+    {% set lines = [] %}
+    {% if names_today %}{% set lines = lines + ['Tänään: ' ~ names_today] %}{% endif %}
+    {% if names_tomorrow %}{% set lines = lines + ['Huomenna: ' ~ names_tomorrow] %}{% endif %}
+    {{ lines | join('\n') }}
+
+conditions:
+  - condition: template
+    value_template: "{{ message | length > 0 }}"
+
+actions:
+  - domain: mobile_app
+    type: notify
+    device_id: !input notify_device
+    title: !input title
+    message: "{{ message }}"

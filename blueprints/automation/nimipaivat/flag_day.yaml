@@ -1,0 +1,52 @@
+blueprint:
+  name: "Nimipäivät: liputuspäivän muistutus"
+  description: >
+    Muistuttaa aamulla, kun tänään on liputuspäivä.
+
+    Sends a reminder in the morning when today is a Finnish flag day.
+  domain: automation
+  author: PilcQ
+  source_url: https://github.com/PilcQ/ha-nimipaivat/blob/main/blueprints/automation/nimipaivat/flag_day.yaml
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    flag_day_sensor:
+      name: Liputuspäivä tänään / Flag day today
+      selector:
+        entity:
+          filter:
+            - integration: nimipaivat
+              domain: binary_sensor
+    notify_time:
+      name: Kellonaika / Time
+      default: "07:00:00"
+      selector:
+        time: {}
+    notify_device:
+      name: Ilmoitettava laite / Device to notify
+      description: Laitteessa pitää olla Home Assistant -sovellus.
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+
+mode: single
+
+triggers:
+  - trigger: time
+    at: !input notify_time
+
+variables:
+  flag_day_sensor: !input flag_day_sensor
+
+conditions:
+  - condition: state
+    entity_id: !input flag_day_sensor
+    state: "on"
+
+actions:
+  - domain: mobile_app
+    type: notify
+    device_id: !input notify_device
+    title: Liputuspäivä
+    message: "Tänään liputetaan: {{ state_attr(flag_day_sensor, 'day_name') }}"

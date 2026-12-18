@@ -1,0 +1,103 @@
+blueprint:
+  name: "Nimipäivät: muistutus tutun nimipäivästä"
+  description: >
+    Muistuttaa, kun jollakin antamistasi nimistä on nimipäivä tänään tai huomenna.
+    Kirjoita nimet pilkulla eroteltuina, esim. "Jukka, Maija, Musti". Isot ja pienet kirjaimet
+    eivät haittaa. Nimi löytyy kaikista kalentereista, jotka on valittu integraation asetuksissa.
+
+    Reminds you when one of the names you list has a name day today or tomorrow.
+  domain: automation
+  author: PilcQ
+  source_url: https://github.com/PilcQ/ha-nimipaivat/blob/main/blueprints/automation/nimipaivat/name_day_reminder.yaml
+  homeassistant:
+    min_version: "2024.10.0"
+  input:
+    names:
+      name: Nimet / Names
+      description: Pilkulla eroteltuina, esim. Jukka, Maija, Musti
+      selector:
+        text: {}
+    today_sensor:
+      name: Tämän päivän nimipäivät / Today's name days
+      selector:
+        entity:
+          filter:
+            - integration: nimipaivat
+              domain: sensor
+    tomorrow_sensor:
+      name: Huomisen nimipäivät / Tomorrow's name days
+      selector:
+        entity:
+          filter:
+            - integration: nimipaivat
+              domain: sensor
+    when:
+      name: Milloin muistutetaan / When
+      default: both
+      selector:
+        select:
+          options:
+            - label: Nimipäivänä / On the day
+              value: today
+            - label: Edellisenä päivänä / The day before
+              value: tomorrow
+            - label: Molempina päivinä / Both
+              value: both
+    notify_time:
+      name: Kellonaika / Time
+      default: "08:00:00"
+      selector:
+        time: {}
+    notify_device:
+      name: Ilmoitettava laite / Device to notify
+      description: Laitteessa pitää olla Home Assistant -sovellus.
+      selector:
+        device:
+          filter:
+            - integration: mobile_app
+
+mode: single
+
+triggers:
+  - trigger: time
+    at: !input notify_time
+
+variables:
+  names_input: !input names
+  today_sensor: !input today_sensor
+  tomorrow_sensor: !input tomorrow_sensor
+  when: !input when
+  wanted: >-
+    {{ names_input.split(',') | map('trim') | reject('eq', '') | map('lower') | list }}
+  hits_today: >-
+    {% set ns = namespace(names=[]) %}
+    {% if when in ['today', 'both'] %}
+      {% for name in state_attr(today_sensor, 'names') or [] %}
+        {% if name | lower in wanted and name not in ns.names %}{% set ns.names = ns.names + [name] %}{% endif %}
+      {% endfor %}
+    {% endif %}
+    {{ ns.names | join(', ') }}
+  hits_tomorrow: >-
+    {% set ns = namespace(names=[]) %}
+    {% if when in ['tomorrow', 'both'] %}
+      {% for name in state_attr(tomorrow_sensor, 'names') or [] %}
+        {% if name | lower in wanted and name not in ns.names %}{% set ns.names = ns.names + [name] %}{% endif %}
+      {% endfor %}
+    {% endif %}
+    {{ ns.names | join(', ') }}
+  message: >-
+    {% set lines = [] %}
+    {% if hits_today %}{% set lines = lines + ['Tänään on nimipäivä: ' ~ hits_today] %}{% endif %}
+    {% if hits_tomorrow %}{% set lines = lines + ['Huomenna on nimipäivä: ' ~ hits_tomorrow] %}{% endif %}
+    {{ lines | join('\n') }}
+
+conditions:
+  - condition: template
+    value_template: "{{ message | length > 0 }}"
+
+actions:
+  - domain: mobile_app
+    type: notify
+    device_id: !input notify_device
+    title: Nimipäivämuistutus
+    message: "{{ message }}"
