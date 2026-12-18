@@ -28,7 +28,7 @@
 
 ## Mitä integraatio tekee
 
-<p align="center"><img src="docs/images/nimipaiva-card.png" alt="Nimipäivä-kortti" width="400"></p>
+<p align="center"><img src="docs/images/nimipaiva-card.png" alt="Nimipäivä-kortti: suomalaiset, suomenruotsalaiset, koirien ja kissojen nimet omilla riveillään" width="400"></p>
 
 | Ominaisuus | Tila |
 |---|---|
@@ -38,6 +38,7 @@
 | 🇫🇮 Liputuspäivä tänään | ✅ |
 | 🎉 Juhlapäivä tänään (viralliset juhla- ja pyhäpäivät) | ✅ |
 | 🃏 Oma dashboard-kortti, joka asentuu integraation mukana | ✅ |
+| 🏷️ Kortissa jokainen kalenteri omalla rivillään pienen kuvakkeen kanssa | ✅ |
 | 🔄 Päivitys heti keskiyön jälkeen | ✅ |
 
 ## API-avaimen hankkiminen
