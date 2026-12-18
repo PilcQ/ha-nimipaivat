@@ -1,0 +1,654 @@
+{
+ "success": true,
+ "date": {
+  "day": 6,
+  "month": 12,
+  "year": 2026,
+  "formatted": "6.12.2026"
+ },
+ "total_count": 39,
+ "name_days": [
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7801",
+   "month": 12,
+   "name": "Niko",
+   "type": "suomi"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7802",
+   "month": 12,
+   "name": "Niilo",
+   "type": "suomi"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7803",
+   "month": 12,
+   "name": "Niklas",
+   "type": "suomi"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7804",
+   "month": 12,
+   "name": "Niki",
+   "type": "suomi"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7805",
+   "month": 12,
+   "name": "Niila",
+   "type": "suomi"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7806",
+   "month": 12,
+   "name": "Nikolas",
+   "type": "suomi"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7807",
+   "month": 12,
+   "name": "Nikolai",
+   "type": "suomi"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7808",
+   "month": 12,
+   "name": "Nils",
+   "type": "ruotsi"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7809",
+   "month": 12,
+   "name": "Niklas",
+   "type": "ruotsi"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7810",
+   "month": 12,
+   "name": "Nico",
+   "type": "ruotsi"
+  },
+  {
+   "day": 6,
+   "gender": "nainen",
+   "id": "7811",
+   "month": 12,
+   "name": "Nicole",
+   "type": "ruotsi"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7812",
+   "month": 12,
+   "name": "Nicolas",
+   "type": "ruotsi"
+  },
+  {
+   "day": 6,
+   "gender": "nainen",
+   "id": "7813",
+   "month": 12,
+   "name": "Nicolina",
+   "type": "ruotsi"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7814",
+   "month": 12,
+   "name": "Niillas",
+   "type": "saame"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7815",
+   "month": 12,
+   "name": "Nigá",
+   "type": "saame"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7816",
+   "month": 12,
+   "name": "Nibá",
+   "type": "saame"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7817",
+   "month": 12,
+   "name": "Nigo",
+   "type": "saame"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7818",
+   "month": 12,
+   "name": "Nihkke",
+   "type": "saame"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7819",
+   "month": 12,
+   "name": "Nihkko",
+   "type": "saame"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7820",
+   "month": 12,
+   "name": "Nilá",
+   "type": "saame"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7821",
+   "month": 12,
+   "name": "Nilsa",
+   "type": "saame"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7822",
+   "month": 12,
+   "name": "Nillá",
+   "type": "saame"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7823",
+   "month": 12,
+   "name": "Klaus",
+   "type": "ortod"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7824",
+   "month": 12,
+   "name": "Niila",
+   "type": "ortod"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7825",
+   "month": 12,
+   "name": "Niilo",
+   "type": "ortod"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7826",
+   "month": 12,
+   "name": "Niki",
+   "type": "ortod"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7827",
+   "month": 12,
+   "name": "Niklas",
+   "type": "ortod"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7828",
+   "month": 12,
+   "name": "Niko",
+   "type": "ortod"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7829",
+   "month": 12,
+   "name": "Nikolai",
+   "type": "ortod"
+  },
+  {
+   "day": 6,
+   "gender": "mies",
+   "id": "7830",
+   "month": 12,
+   "name": "Nikolas",
+   "type": "ortod"
+  },
+  {
+   "day": 6,
+   "gender": "ei_maaritelty",
+   "id": "7831",
+   "month": 12,
+   "name": "Nikke",
+   "type": "koira"
+  },
+  {
+   "day": 6,
+   "gender": "ei_maaritelty",
+   "id": "7832",
+   "month": 12,
+   "name": "Niksu",
+   "type": "koira"
+  },
+  {
+   "day": 6,
+   "gender": "ei_maaritelty",
+   "id": "7833",
+   "month": 12,
+   "name": "Nikke",
+   "type": "kissa"
+  },
+  {
+   "day": 6,
+   "gender": "ei_maaritelty",
+   "id": "7834",
+   "month": 12,
+   "name": "Nisse",
+   "type": "kissa"
+  },
+  {
+   "day": 6,
+   "gender": "ei_maaritelty",
+   "id": "7835",
+   "month": 12,
+   "name": "Nicolas",
+   "type": "hevonen"
+  },
+  {
+   "day": 6,
+   "gender": "ei_maaritelty",
+   "id": "7836",
+   "month": 12,
+   "name": "Nixon",
+   "type": "hevonen"
+  },
+  {
+   "day": 6,
+   "gender": "ei_maaritelty",
+   "id": "7837",
+   "month": 12,
+   "name": "Nikolaus",
+   "type": "historiallinen"
+  },
+  {
+   "day": 6,
+   "gender": "ei_maaritelty",
+   "id": "1797582049801-iy1nx2o7w",
+   "month": 12,
+   "name": "Niilo",
+   "type": "kissa"
+  },
+  {
+   "day": 6,
+   "gender": "ei_maaritelty",
+   "id": "1797579356291-1oft3iy4l",
+   "month": 12,
+   "name": "Ihmeniilo",
+   "type": "hevonen"
+  }
+ ],
+ "name_days_by_type": {
+  "suomi": [
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7801",
+    "month": 12,
+    "name": "Niko",
+    "type": "suomi"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7802",
+    "month": 12,
+    "name": "Niilo",
+    "type": "suomi"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7803",
+    "month": 12,
+    "name": "Niklas",
+    "type": "suomi"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7804",
+    "month": 12,
+    "name": "Niki",
+    "type": "suomi"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7805",
+    "month": 12,
+    "name": "Niila",
+    "type": "suomi"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7806",
+    "month": 12,
+    "name": "Nikolas",
+    "type": "suomi"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7807",
+    "month": 12,
+    "name": "Nikolai",
+    "type": "suomi"
+   }
+  ],
+  "ruotsi": [
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7808",
+    "month": 12,
+    "name": "Nils",
+    "type": "ruotsi"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7809",
+    "month": 12,
+    "name": "Niklas",
+    "type": "ruotsi"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7810",
+    "month": 12,
+    "name": "Nico",
+    "type": "ruotsi"
+   },
+   {
+    "day": 6,
+    "gender": "nainen",
+    "id": "7811",
+    "month": 12,
+    "name": "Nicole",
+    "type": "ruotsi"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7812",
+    "month": 12,
+    "name": "Nicolas",
+    "type": "ruotsi"
+   },
+   {
+    "day": 6,
+    "gender": "nainen",
+    "id": "7813",
+    "month": 12,
+    "name": "Nicolina",
+    "type": "ruotsi"
+   }
+  ],
+  "saame": [
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7814",
+    "month": 12,
+    "name": "Niillas",
+    "type": "saame"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7815",
+    "month": 12,
+    "name": "Nigá",
+    "type": "saame"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7816",
+    "month": 12,
+    "name": "Nibá",
+    "type": "saame"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7817",
+    "month": 12,
+    "name": "Nigo",
+    "type": "saame"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7818",
+    "month": 12,
+    "name": "Nihkke",
+    "type": "saame"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7819",
+    "month": 12,
+    "name": "Nihkko",
+    "type": "saame"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7820",
+    "month": 12,
+    "name": "Nilá",
+    "type": "saame"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7821",
+    "month": 12,
+    "name": "Nilsa",
+    "type": "saame"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7822",
+    "month": 12,
+    "name": "Nillá",
+    "type": "saame"
+   }
+  ],
+  "ortod": [
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7823",
+    "month": 12,
+    "name": "Klaus",
+    "type": "ortod"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7824",
+    "month": 12,
+    "name": "Niila",
+    "type": "ortod"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7825",
+    "month": 12,
+    "name": "Niilo",
+    "type": "ortod"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7826",
+    "month": 12,
+    "name": "Niki",
+    "type": "ortod"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7827",
+    "month": 12,
+    "name": "Niklas",
+    "type": "ortod"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7828",
+    "month": 12,
+    "name": "Niko",
+    "type": "ortod"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7829",
+    "month": 12,
+    "name": "Nikolai",
+    "type": "ortod"
+   },
+   {
+    "day": 6,
+    "gender": "mies",
+    "id": "7830",
+    "month": 12,
+    "name": "Nikolas",
+    "type": "ortod"
+   }
+  ],
+  "koira": [
+   {
+    "day": 6,
+    "gender": "ei_maaritelty",
+    "id": "7831",
+    "month": 12,
+    "name": "Nikke",
+    "type": "koira"
+   },
+   {
+    "day": 6,
+    "gender": "ei_maaritelty",
+    "id": "7832",
+    "month": 12,
+    "name": "Niksu",
+    "type": "koira"
+   }
+  ],
+  "kissa": [
+   {
+    "day": 6,
+    "gender": "ei_maaritelty",
+    "id": "7833",
+    "month": 12,
+    "name": "Nikke",
+    "type": "kissa"
+   },
+   {
+    "day": 6,
+    "gender": "ei_maaritelty",
+    "id": "7834",
+    "month": 12,
+    "name": "Nisse",
+    "type": "kissa"
+   },
+   {
+    "day": 6,
+    "gender": "ei_maaritelty",
+    "id": "1797582049801-iy1nx2o7w",
+    "month": 12,
+    "name": "Niilo",
+    "type": "kissa"
+   }
+  ],
+  "hevonen": [
+   {
+    "day": 6,
+    "gender": "ei_maaritelty",
+    "id": "7835",
+    "month": 12,
+    "name": "Nicolas",
+    "type": "hevonen"
+   },
+   {
+    "day": 6,
+    "gender": "ei_maaritelty",
+    "id": "7836",
+    "month": 12,
+    "name": "Nixon",
+    "type": "hevonen"
+   },
+   {
+    "day": 6,
+    "gender": "ei_maaritelty",
+    "id": "1797579356291-1oft3iy4l",
+    "month": 12,
+    "name": "Ihmeniilo",
+    "type": "hevonen"
+   }
+  ],
+  "historiallinen": [
+   {
+    "day": 6,
+    "gender": "ei_maaritelty",
+    "id": "7837",
+    "month": 12,
+    "name": "Nikolaus",
+    "type": "historiallinen"
+   }
+  ]
+ }
+}

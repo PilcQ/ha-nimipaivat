@@ -1,0 +1,193 @@
+<p align="center">
+  <img src="custom_components/nimipaivat/brand/icon@2x.png" alt="Nimipäivät" width="128">
+</p>
+
+<h1 align="center">Nimipäivät</h1>
+
+<p align="center">
+🎂 Home Assistant -integraatio: tämän päivän ja huomisen nimipäivät, liputuspäivät ja juhlapäivät Helsingin yliopiston almanakkatoimiston virallisesta rajapinnasta.<br>
+<em>Finnish name days, flag days and holidays from the official University of Helsinki Almanac Office API.</em>
+</p>
+
+<p align="center">
+  <a href="https://github.com/PilcQ/ha-nimipaivat/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/PilcQ/ha-nimipaivat/validate.yml?branch=main&label=Validate&logo=github" alt="Validate"></a>
+  <a href="https://github.com/PilcQ/ha-nimipaivat/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/PilcQ/ha-nimipaivat/tests.yml?branch=main&label=Tests&logo=pytest" alt="Tests"></a>
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=PilcQ&repository=ha-nimipaivat&category=integration"><img src="https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg?logo=home-assistant" alt="Marketplace"></a>
+  <a href="https://github.com/PilcQ/ha-nimipaivat/releases"><img src="https://img.shields.io/github/v/release/PilcQ/ha-nimipaivat?include_prereleases&label=release" alt="Release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/PilcQ/ha-nimipaivat" alt="License"></a>
+  <a href="https://www.home-assistant.io/"><img src="https://img.shields.io/badge/Home%20Assistant-2025.2%2B-41BDF5?logo=home-assistant" alt="Home Assistant"></a>
+  <a href="https://analytics.home-assistant.io/custom_integrations.json"><img src="https://img.shields.io/badge/dynamic/json?color=41BDF5&logo=home-assistant&label=installations&cacheSeconds=15600&url=https://analytics.home-assistant.io/custom_integrations.json&query=$.nimipaivat.total" alt="Installations"></a>
+  <a href="https://github.com/PilcQ/ha-nimipaivat/commits/main"><img src="https://img.shields.io/github/last-commit/PilcQ/ha-nimipaivat" alt="Last commit"></a>
+  <a href="https://github.com/PilcQ/ha-nimipaivat/issues"><img src="https://img.shields.io/github/issues/PilcQ/ha-nimipaivat" alt="Issues"></a>
+  <a href="https://github.com/PilcQ/ha-nimipaivat/stargazers"><img src="https://img.shields.io/github/stars/PilcQ/ha-nimipaivat?style=flat" alt="Stars"></a>
+  <a href="https://www.buymeacoffee.com/pilcq"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-pilcq-FFDD00?logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
+</p>
+
+> [!IMPORTANT]
+> Integraatio tarvitsee oman, henkilökohtaisen API-avaimen almanakkatoimiston nimipäivärajapintaan. Avain on maksuton pienelle käytölle (alle 100 käyttäjää). Jokainen Home Assistant -asennus käyttää omaa avaintaan, eikä avainta saa jakaa muille.
+
+## Mitä integraatio tekee
+
+<p align="center"><img src="docs/images/nimipaiva-card.png" alt="Nimipäivä-kortti" width="400"></p>
+
+| Ominaisuus | Tila |
+|---|---|
+| 🎂 Tämän päivän nimipäivät | ✅ |
+| 📅 Huomisen nimipäivät | ✅ |
+| 🗂️ Kalenterit: suomalainen, suomenruotsalainen, saamelainen, ortodoksinen, historialliset nimet sekä koirien, kissojen ja hevosten nimipäivät | ✅ |
+| 🇫🇮 Liputuspäivä tänään | ✅ |
+| 🎉 Juhlapäivä tänään (viralliset juhla- ja pyhäpäivät) | ✅ |
+| 🃏 Oma dashboard-kortti, joka asentuu integraation mukana | ✅ |
+| 🔄 Päivitys heti keskiyön jälkeen | ✅ |
+
+## API-avaimen hankkiminen
+
+1. Pyydä maksuton avain [Helsingin yliopiston almanakkatoimistolta](https://almanakka.helsinki.fi/en/name-days/name-day-interface). Kerro, että käytät sitä omassa Home Assistantissasi.
+2. Saat avaimen sähköpostilla. Se alkaa `ndt_`.
+3. Älä tallenna avainta julkisiin paikkoihin, kuten GitHubiin tai foorumiviesteihin.
+
+Ilmainen taso riittää hyvin kotikäyttöön. Integraatio tekee noin 30 pyyntöä vuorokaudessa, kun raja on 100 pyyntöä tunnissa.
+
+## Asennus
+
+### Marketplace (suositeltu)
+
+[![Avaa Home Assistantissa](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=PilcQ&repository=ha-nimipaivat&category=integration)
+
+1. Avaa **Asetukset → Marketplace**.
+2. Lisää tämä repo mukautetuksi repoksi (⋮ → **Mukautetut repot**): `https://github.com/PilcQ/ha-nimipaivat`, tyyppi **Integraatio**.
+3. Asenna **Nimipäivät** ja käynnistä Home Assistant uudelleen.
+
+### Käsin
+
+1. Lataa `nimipaivat.zip` [uusimmasta julkaisusta](https://github.com/PilcQ/ha-nimipaivat/releases/latest).
+2. Pura se kansioon `config/custom_components/nimipaivat`.
+3. Käynnistä Home Assistant uudelleen.
+
+## Käyttöönotto
+
+[![Lisää integraatio](https://my.home-assistant.io/badges/config_flow_start.svg)](https://my.home-assistant.io/redirect/config_flow_start/?domain=nimipaivat)
+
+**Asetukset → Laitteet ja palvelut → Lisää integraatio → Nimipäivät**
+
+| Kenttä | Selitys |
+|---|---|
+| API-avain | Henkilökohtainen avaimesi, alkaa `ndt_` |
+| Kalenterit | Mitkä nimipäiväkalenterit näytetään. Oletuksena suomalainen. |
+
+Kalentereita voi muuttaa myöhemmin kohdasta **Asetukset** (⚙️). API-avaimen voi vaihtaa valikosta (⋮) kohdasta **Määritä uudelleen**. Entiteettien nimet ja tunnukset säilyvät.
+
+## Entiteetit
+
+| Entiteetti | Tila | Attribuutit |
+|---|---|---|
+| `sensor.nimipaivat_nimipaivat_tanaan` | Nimet pilkulla eroteltuina, esim. `Aapo, Aappo, Rami` | `names` (lista), nimet kalentereittain (`suomi`, `ruotsi`, …), `date`, `holiday`, `flag_day`, `notable_day` |
+| `sensor.nimipaivat_nimipaivat_huomenna` | Huomisen nimet | Samat kuin yllä |
+| `binary_sensor.nimipaivat_liputuspaiva_tanaan` | `on` liputuspäivänä | `day_name`, `flags` (`fi`, `ax`) |
+| `binary_sensor.nimipaivat_juhlapaiva_tanaan` | `on` virallisena juhla- tai pyhäpäivänä | `day_name` |
+
+Entiteettien tunnukset riippuvat Home Assistantin kielestä. Jos päivälle ei ole nimiä (esim. joulupäivä), tila on `tuntematon`. Jos rajapinta ei vastaa, entiteetit ovat `ei saatavilla`.
+
+## Dashboard-kortti
+
+Kortti asentuu integraation mukana, eikä sitä tarvitse lisätä resursseihin. Lisää kojelaudalle **Lisää kortti → Nimipäivä card** tai YAML:lla:
+
+```yaml
+type: custom:nimipaiva-card
+# title: Nimipäivät                       # otsikko, oletuksena käyttöliittymän kielellä
+# today_entity: sensor.nimipaivat_nimipaivat_tanaan
+# tomorrow_entity: sensor.nimipaivat_nimipaivat_huomenna
+# flag_day_entity: binary_sensor.nimipaivat_liputuspaiva_tanaan
+# holiday_entity: binary_sensor.nimipaivat_juhlapaiva_tanaan
+```
+
+Kortti löytää integraation entiteetit itse. Se näyttää tämän päivän ja huomisen nimet sekä liputus- ja juhlapäivän, kun sellainen on. Teksti on suomeksi, ruotsiksi tai englanniksi käyttöliittymän kielen mukaan. Kuva kortista on [yllä](#mitä-integraatio-tekee).
+
+## Esimerkkiautomaatio
+
+Ilmoitus aamulla, kenellä on nimipäivä:
+
+```yaml
+automation:
+  - alias: Päivän nimipäivät
+    triggers:
+      - trigger: time
+        at: "07:30:00"
+    conditions:
+      - condition: template
+        value_template: "{{ states('sensor.nimipaivat_nimipaivat_tanaan') not in ['unknown', 'unavailable'] }}"
+    actions:
+      - action: notify.notify
+        data:
+          title: Nimipäivät tänään
+          message: "{{ states('sensor.nimipaivat_nimipaivat_tanaan') }}"
+```
+
+Liputuspäivän muistutus:
+
+```yaml
+automation:
+  - alias: Liputuspäivä
+    triggers:
+      - trigger: time
+        at: "07:00:00"
+    conditions:
+      - condition: state
+        entity_id: binary_sensor.nimipaivat_liputuspaiva_tanaan
+        state: "on"
+    actions:
+      - action: notify.notify
+        data:
+          message: "Tänään liputetaan: {{ state_attr('binary_sensor.nimipaivat_liputuspaiva_tanaan', 'day_name') }}"
+```
+
+## Tietolähde ja lisenssi
+
+Nimipäivä- ja kalenteritiedot: **Helsingin yliopiston almanakkatoimisto**, [Nimipäivä- ja kalenterirajapinta](https://almanakka.helsinki.fi/en/name-days/name-day-interface) ([dokumentaatio](https://docs.nimipaivarajapinta.fi/)).
+
+> Calendar and name day data provided by the University of Helsinki Almanac Office.
+
+Suomalaiset ja suomenruotsalaiset nimipäiväluettelot ovat Helsingin yliopiston tekijänoikeudellisesti suojaamia. Siksi integraatio **ei sisällä nimipäiväluetteloa**, vaan hakee rajapinnasta vain tämän päivän ja huomisen tiedot käyttäjän omalla avaimella. Lähdemaininta näkyy jokaisen entiteetin attribuutioissa ja kortissa.
+
+Tiedot haetaan kuuden tunnin välein ja heti keskiyön jälkeen.
+
+## Vianetsintä
+
+| Ongelma | Mitä tehdä |
+|---|---|
+| "API-avain hylättiin" | Tarkista avain. Jos se on vanhentunut, Home Assistant pyytää uutta avainta ilmoituksella. |
+| "Rajapintaan ei saatu yhteyttä" | Yritä hetken päästä uudelleen. Home Assistant yrittää itse uudelleen. |
+| Nimet näkyvät väärän päivän mukaan | Tarkista Home Assistantin aikavyöhyke (**Asetukset → Järjestelmä → Yleiset**). |
+| Kortti ei näy | Päivitä selain tyhjentäen välimuisti (Ctrl+F5) tai käynnistä mobiilisovellus uudelleen. |
+
+Virheilmoitukseen voi liittää diagnostiikan: integraatiomerkinnän valikko (⋮) → **Lataa diagnostiikka**. API-avain on poistettu siitä.
+
+## Poistaminen
+
+1. Poista Nimipäivä-kortit kojelaudoilta.
+2. **Asetukset → Laitteet ja palvelut → Nimipäivät**: valikko (⋮) → **Poista**.
+3. Poista integraatio Marketplacesta. Jos asensit sen käsin, poista kansio `config/custom_components/nimipaivat`.
+4. Käynnistä Home Assistant uudelleen.
+
+## In English
+
+Nimipäivät shows today's and tomorrow's Finnish name days (Finnish, Finland-Swedish, Sámi, Orthodox, historical, and pet calendars), plus binary sensors for flag days and public holidays. Data comes from the official University of Helsinki Almanac Office API. **Each installation needs its own free API key**, which you request from the [Almanac Office](https://almanakka.helsinki.fi/en/name-days/name-day-interface). The name lists are copyrighted, so the integration bundles no list and fetches only today and tomorrow. Add it under **Settings → Devices & services → Add integration → Nimipäivät**. A dashboard card (`custom:nimipaiva-card`) is bundled with the integration.
+
+## Kehitys
+
+```bash
+pip install -r requirements_test.txt
+pytest
+```
+
+Testit käyttävät tallennettuja vastauksia, eivätkä ne tarvitse API-avainta.
+
+## Tuki
+
+Jos löydät virheen tai sinulla on idea, avaa [issue](https://github.com/PilcQ/ha-nimipaivat/issues). Jos integraatio on sinulle hyödyllinen, voit tarjota kahvit:
+
+<a href="https://www.buymeacoffee.com/pilcq"><img src="https://img.shields.io/badge/Buy%20me%20a%20coffee-pilcq-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy Me a Coffee"></a>
+
+## Lisenssi
+
+Koodi: [MIT](LICENSE). Nimipäivä- ja kalenteritiedot kuuluvat Helsingin yliopistolle, ja niiden käyttöön sovelletaan almanakkatoimiston ehtoja.

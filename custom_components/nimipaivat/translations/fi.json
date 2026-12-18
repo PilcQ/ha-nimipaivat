@@ -1,0 +1,112 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Nimipäivät on jo otettu käyttöön.",
+      "reauth_successful": "API-avain päivitettiin.",
+      "reconfigure_successful": "API-avain päivitettiin.",
+      "single_instance_allowed": "Nimipäivät on jo otettu käyttöön."
+    },
+    "error": {
+      "cannot_connect": "Nimipäivärajapintaan ei saatu yhteyttä. Yritä myöhemmin uudelleen.",
+      "invalid_auth": "API-avain hylättiin. Tarkista avain ja että se on yhä voimassa.",
+      "no_types": "Valitse vähintään yksi kalenteri.",
+      "unknown": "Odottamaton virhe. Katso lokit."
+    },
+    "step": {
+      "reauth_confirm": {
+        "data": {
+          "api_key": "API-avain"
+        },
+        "data_description": {
+          "api_key": "Nykyinen API-avain hylättiin. Syötä uusi avain Helsingin yliopiston almanakkatoimistolta."
+        },
+        "description": "Nimipäivärajapinta ei enää hyväksy tallennettua avainta.",
+        "title": "Päivitä API-avain"
+      },
+      "reconfigure": {
+        "data": {
+          "api_key": "API-avain"
+        },
+        "data_description": {
+          "api_key": "Henkilökohtainen avaimesi almanakkatoimiston nimipäivärajapintaan. Se alkaa ndt_."
+        },
+        "title": "Vaihda API-avain"
+      },
+      "user": {
+        "data": {
+          "api_key": "API-avain",
+          "name_day_types": "Kalenterit"
+        },
+        "data_description": {
+          "api_key": "Henkilökohtainen avaimesi almanakkatoimiston nimipäivärajapintaan. Se alkaa ndt_. Pyydä maksuton avain Helsingin yliopiston almanakkatoimistolta.",
+          "name_day_types": "Mitkä nimipäiväkalenterit näytetään. Nimet listataan tässä järjestyksessä."
+        },
+        "description": "Nimipäivät ja kalenteritiedot tulevat Helsingin yliopiston almanakkatoimiston rajapinnasta. Jokainen Home Assistant -asennus tarvitsee oman API-avaimen.",
+        "title": "Suomalaiset nimipäivät"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "flag_day": {
+        "name": "Liputuspäivä tänään",
+        "state_attributes": {
+          "day_name": { "name": "Päivä" },
+          "flags": { "name": "Liput" }
+        }
+      },
+      "holiday": {
+        "name": "Juhlapäivä tänään",
+        "state_attributes": {
+          "day_name": { "name": "Päivä" }
+        }
+      }
+    },
+    "sensor": {
+      "today": {
+        "name": "Nimipäivät tänään"
+      },
+      "tomorrow": {
+        "name": "Nimipäivät huomenna"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "Nimipäivärajapinta hylkäsi API-avaimen."
+    },
+    "update_failed": {
+      "message": "Nimipäivien päivitys epäonnistui: {error}"
+    }
+  },
+  "options": {
+    "error": {
+      "no_types": "Valitse vähintään yksi kalenteri."
+    },
+    "step": {
+      "init": {
+        "data": {
+          "name_day_types": "Kalenterit"
+        },
+        "data_description": {
+          "name_day_types": "Mitkä nimipäiväkalenterit näytetään. Nimet listataan tässä järjestyksessä."
+        },
+        "title": "Nimipäiväkalenterit"
+      }
+    }
+  },
+  "selector": {
+    "name_day_types": {
+      "options": {
+        "hevonen": "Hevoset",
+        "historiallinen": "Historialliset nimet",
+        "kissa": "Kissat",
+        "koira": "Koirat",
+        "ortod": "Ortodoksinen",
+        "ruotsi": "Suomenruotsalainen",
+        "saame": "Saamelainen",
+        "suomi": "Suomalainen"
+      }
+    }
+  }
+}

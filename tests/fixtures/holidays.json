@@ -1,0 +1,30 @@
+{
+ "facet_counts": [],
+ "found": 1,
+ "hits": [
+  {
+   "document": {
+    "date": "2026-12-06",
+    "day": 6,
+    "id": "1781069377719-i1huejybc",
+    "in_short_list": true,
+    "iso_week": 49,
+    "month": 12,
+    "name_fi": "Itsenäisyyspäivä",
+    "name_sv": "Självständighetsdagen",
+    "weekday": 0,
+    "year": 2026
+   },
+   "highlight": {},
+   "highlights": []
+  }
+ ],
+ "out_of": 314,
+ "page": 1,
+ "request_params": {
+  "collection_name": "holidays",
+  "per_page": 100,
+  "q": "*"
+ },
+ "search_cutoff": false
+}

@@ -1,0 +1,112 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Name days are already set up.",
+      "reauth_successful": "The API key was updated.",
+      "reconfigure_successful": "The API key was updated.",
+      "single_instance_allowed": "Name days are already set up."
+    },
+    "error": {
+      "cannot_connect": "Could not reach the name day API. Try again later.",
+      "invalid_auth": "The API key was rejected. Check the key and that it is still valid.",
+      "no_types": "Choose at least one calendar.",
+      "unknown": "Unexpected error. See the logs."
+    },
+    "step": {
+      "reauth_confirm": {
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "The current API key was rejected. Enter a new key from the University of Helsinki Almanac Office."
+        },
+        "description": "The name day API no longer accepts the saved key.",
+        "title": "Update the API key"
+      },
+      "reconfigure": {
+        "data": {
+          "api_key": "API key"
+        },
+        "data_description": {
+          "api_key": "Your personal key for the Almanac Office name day API. It starts with ndt_."
+        },
+        "title": "Change the API key"
+      },
+      "user": {
+        "data": {
+          "api_key": "API key",
+          "name_day_types": "Calendars"
+        },
+        "data_description": {
+          "api_key": "Your personal key for the Almanac Office name day API. It starts with ndt_. Request a free key from the University of Helsinki Almanac Office.",
+          "name_day_types": "Which name day calendars to show. Names are listed in this order."
+        },
+        "description": "Name days and calendar data come from the University of Helsinki Almanac Office API. Each Home Assistant installation needs its own API key.",
+        "title": "Finnish name days"
+      }
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "flag_day": {
+        "name": "Flag day today",
+        "state_attributes": {
+          "day_name": { "name": "Day" },
+          "flags": { "name": "Flags" }
+        }
+      },
+      "holiday": {
+        "name": "Holiday today",
+        "state_attributes": {
+          "day_name": { "name": "Day" }
+        }
+      }
+    },
+    "sensor": {
+      "today": {
+        "name": "Name days today"
+      },
+      "tomorrow": {
+        "name": "Name days tomorrow"
+      }
+    }
+  },
+  "exceptions": {
+    "invalid_auth": {
+      "message": "The name day API rejected the API key."
+    },
+    "update_failed": {
+      "message": "Could not update name days: {error}"
+    }
+  },
+  "options": {
+    "error": {
+      "no_types": "Choose at least one calendar."
+    },
+    "step": {
+      "init": {
+        "data": {
+          "name_day_types": "Calendars"
+        },
+        "data_description": {
+          "name_day_types": "Which name day calendars to show. Names are listed in this order."
+        },
+        "title": "Name day calendars"
+      }
+    }
+  },
+  "selector": {
+    "name_day_types": {
+      "options": {
+        "hevonen": "Horses",
+        "historiallinen": "Historical names",
+        "kissa": "Cats",
+        "koira": "Dogs",
+        "ortod": "Orthodox",
+        "ruotsi": "Finland-Swedish",
+        "saame": "Sámi",
+        "suomi": "Finnish"
+      }
+    }
+  }
+}
