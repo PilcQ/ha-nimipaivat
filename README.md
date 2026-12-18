@@ -70,12 +70,41 @@ Ilmainen taso riittää hyvin kotikäyttöön. Integraatio tekee noin 30 pyyntö
 
 **Asetukset → Laitteet ja palvelut → Lisää integraatio → Nimipäivät**
 
-| Kenttä | Selitys |
-|---|---|
-| API-avain | Henkilökohtainen avaimesi, alkaa `ndt_` |
-| Kalenterit | Mitkä nimipäiväkalenterit näytetään. Oletuksena suomalainen. |
+<p align="center"><img src="docs/images/config-flow.png" alt="Käyttöönoton asetukset" width="420"></p>
 
-Kalentereita voi muuttaa myöhemmin kohdasta **Asetukset** (⚙️). API-avaimen voi vaihtaa valikosta (⋮) kohdasta **Määritä uudelleen**. Entiteettien nimet ja tunnukset säilyvät.
+| Kenttä | Pakollinen | Selitys |
+|---|---|---|
+| API-avain | Kyllä | Henkilökohtainen avaimesi almanakkatoimiston rajapintaan, alkaa `ndt_`. Avain tarkistetaan heti. |
+| Kalenterit | Vähintään yksi | Mitkä nimipäiväkalenterit näytetään. Oletuksena vain suomalainen. |
+
+### Valittavat kalenterit
+
+Voit valita yhden tai useamman kalenterin. Sensorin tilassa nimet ovat yhdessä listassa tässä järjestyksessä, ja sama nimi näytetään vain kerran. Jokaisen kalenterin nimet ovat lisäksi omassa attribuutissaan.
+
+| Kalenteri (fi / en) | Attribuutti | Esimerkki 6.12. |
+|---|---|---|
+| Suomalainen / Finnish | `suomi` | Niko, Niilo, Niklas, Niki, Niila, Nikolas, Nikolai |
+| Suomenruotsalainen / Finland-Swedish | `ruotsi` | Nils, Niklas, Nico, Nicole, Nicolas, Nicolina |
+| Saamelainen / Sámi | `saame` | Niillas, Nigá, Nibá, … |
+| Ortodoksinen / Orthodox | `ortod` | Klaus, Niila, Niilo, … |
+| Historialliset nimet / Historical names | `historiallinen` | Nikolaus |
+| Koirat / Dogs | `koira` | Nikke, Niksu |
+| Kissat / Cats | `kissa` | Nikke, Nisse, Niilo |
+| Hevoset / Horses | `hevonen` | Nicolas, Nixon, Ihmeniilo |
+
+Vinkki: jos haluat esimerkiksi ihmisten ja lemmikkien nimipäivät eri paikkoihin, valitse kaikki tarvittavat kalenterit ja käytä kortissa tai automaatiossa attribuuttia, esim. `{{ state_attr('sensor.nimipaivat_nimipaivat_tanaan', 'koira') }}`.
+
+### Myöhemmin muutettavat asetukset
+
+| Mistä | Mitä voi muuttaa |
+|---|---|
+| **Asetukset** (⚙️) integraation kohdalla | Kalenterit ja niiden valinta |
+| Valikko (⋮) → **Määritä uudelleen** | API-avain |
+| Ilmoitus "Päivitä API-avain" | Tulee itsestään, jos rajapinta hylkää avaimen |
+
+Kielen valinta ei ole erillinen asetus: liputus- ja juhlapäivien nimet tulevat ruotsiksi, jos Home Assistantin kieli on ruotsi, muuten suomeksi.
+
+Asetusten muuttaminen ei muuta entiteettien nimiä eikä tunnuksia.
 
 ## Entiteetit
 
@@ -100,6 +129,14 @@ type: custom:nimipaiva-card
 # flag_day_entity: binary_sensor.nimipaivat_liputuspaiva_tanaan
 # holiday_entity: binary_sensor.nimipaivat_juhlapaiva_tanaan
 ```
+
+| Kortin asetus | Oletus | Selitys |
+|---|---|---|
+| `title` | Nimipäivät / Namnsdagar / Name days | Kortin otsikko |
+| `today_entity` | löydetään itse | Tämän päivän nimipäiväsensori |
+| `tomorrow_entity` | löydetään itse | Huomisen nimipäiväsensori |
+| `flag_day_entity` | löydetään itse | Liputuspäivän binäärisensori |
+| `holiday_entity` | löydetään itse | Juhlapäivän binäärisensori |
 
 Kortti löytää integraation entiteetit itse. Se näyttää tämän päivän ja huomisen nimet sekä liputus- ja juhlapäivän, kun sellainen on. Teksti on suomeksi, ruotsiksi tai englanniksi käyttöliittymän kielen mukaan. Kuva kortista on [yllä](#mitä-integraatio-tekee).
 
