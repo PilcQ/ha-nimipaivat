@@ -79,18 +79,18 @@ Ilmainen taso riittää hyvin kotikäyttöön. Integraatio tekee noin 30 pyyntö
 
 ### Valittavat kalenterit
 
-Voit valita yhden tai useamman kalenterin. Sensorin tilassa nimet ovat yhdessä listassa tässä järjestyksessä, ja sama nimi näytetään vain kerran. Jokaisen kalenterin nimet ovat lisäksi omassa attribuutissaan.
+Voit valita yhden tai useamman kalenterin. Sensorin tilassa nimet ovat yhdessä listassa aina tässä järjestyksessä (riippumatta siitä, missä järjestyksessä valitsit kalenterit), ja sama nimi näytetään vain kerran. Jokaisen kalenterin nimet ovat lisäksi omassa attribuutissaan.
 
-| Kalenteri (fi / en) | Attribuutti | Esimerkki 6.12. |
-|---|---|---|
-| Suomalainen / Finnish | `suomi` | Niko, Niilo, Niklas, Niki, Niila, Nikolas, Nikolai |
-| Suomenruotsalainen / Finland-Swedish | `ruotsi` | Nils, Niklas, Nico, Nicole, Nicolas, Nicolina |
-| Saamelainen / Sámi | `saame` | Niillas, Nigá, Nibá, … |
-| Ortodoksinen / Orthodox | `ortod` | Klaus, Niila, Niilo, … |
-| Historialliset nimet / Historical names | `historiallinen` | Nikolaus |
-| Koirat / Dogs | `koira` | Nikke, Niksu |
-| Kissat / Cats | `kissa` | Nikke, Nisse, Niilo |
-| Hevoset / Horses | `hevonen` | Nicolas, Nixon, Ihmeniilo |
+| Kalenteri (fi / en) | Attribuutti | Kortin kuvake | Esimerkki 6.12. |
+|---|---|---|---|
+| Suomalainen / Finnish | `suomi` | `mdi:account` | Niko, Niilo, Niklas, Niki, Niila, Nikolas, Nikolai |
+| Suomenruotsalainen / Finland-Swedish | `ruotsi` | `mdi:account-outline` | Nils, Niklas, Nico, Nicole, Nicolas, Nicolina |
+| Saamelainen / Sámi | `saame` | `mdi:account-circle-outline` | Niillas, Nigá, Nibá, … |
+| Ortodoksinen / Orthodox | `ortod` | `mdi:church` | Klaus, Niila, Niilo, … |
+| Historialliset nimet / Historical names | `historiallinen` | `mdi:book-open-variant` | Nikolaus |
+| Koirat / Dogs | `koira` | `mdi:dog` | Nikke, Niksu |
+| Kissat / Cats | `kissa` | `mdi:cat` | Nikke, Nisse, Niilo |
+| Hevoset / Horses | `hevonen` | `mdi:horse` | Nicolas, Nixon, Ihmeniilo |
 
 Vinkki: jos haluat esimerkiksi ihmisten ja lemmikkien nimipäivät eri paikkoihin, valitse kaikki tarvittavat kalenterit ja käytä kortissa tai automaatiossa attribuuttia, esim. `{{ state_attr('sensor.nimipaivat_nimipaivat_tanaan', 'koira') }}`.
 
@@ -123,6 +123,7 @@ Kortti asentuu integraation mukana, eikä sitä tarvitse lisätä resursseihin. 
 
 ```yaml
 type: custom:nimipaiva-card
+# display: icons                          # icons, labels, both tai list
 # title: Nimipäivät                       # otsikko, oletuksena käyttöliittymän kielellä
 # today_entity: sensor.nimipaivat_nimipaivat_tanaan
 # tomorrow_entity: sensor.nimipaivat_nimipaivat_huomenna
@@ -132,11 +133,16 @@ type: custom:nimipaiva-card
 
 | Kortin asetus | Oletus | Selitys |
 |---|---|---|
+| `display` | `icons` | Miten eri kalenterien nimet erotetaan, kun valittuna on useampi kalenteri: `icons` = oma rivi ja pieni harmaa kuvake (kalenterin nimi näkyy, kun osoitin on kuvakkeen päällä), `labels` = oma rivi ja kalenterin nimi tekstinä, `both` = kuvake ja teksti, `list` = kaikki nimet yhdessä listassa kuten ennen |
 | `title` | Nimipäivät / Namnsdagar / Name days | Kortin otsikko |
 | `today_entity` | löydetään itse | Tämän päivän nimipäiväsensori |
 | `tomorrow_entity` | löydetään itse | Huomisen nimipäiväsensori |
 | `flag_day_entity` | löydetään itse | Liputuspäivän binäärisensori |
 | `holiday_entity` | löydetään itse | Juhlapäivän binäärisensori |
+
+Kun valittuna on useampi kalenteri, kortti näyttää jokaisen kalenterin nimet omalla rivillään. Rivi näytetään vain, jos kalenterissa on sinä päivänä nimiä. Kuvakkeet on lueteltu [kalenteritaulukossa](#valittavat-kalenterit).
+
+<p align="center"><img src="docs/images/nimipaiva-card-calendars.png" alt="Kortti, jossa kaikki kalenterit on valittu" width="400"></p>
 
 Kortti löytää integraation entiteetit itse. Se näyttää tämän päivän ja huomisen nimet sekä liputus- ja juhlapäivän, kun sellainen on. Teksti on suomeksi, ruotsiksi tai englanniksi käyttöliittymän kielen mukaan. Kuva kortista on [yllä](#mitä-integraatio-tekee).
 

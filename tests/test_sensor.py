@@ -58,6 +58,25 @@ async def test_sensors(hass: HomeAssistant, setup_integration: MockConfigEntry) 
     assert holiday.attributes["day_name"] == "Itsenäisyyspäivä"
 
 
+async def test_calendars_in_almanac_order(
+    hass: HomeAssistant,
+    mock_api: AiohttpClientMocker,
+) -> None:
+    """Test that names follow the calendar order, not the order they were ticked."""
+    entry = MockConfigEntry(
+        domain="nimipaivat",
+        data={"api_key": "ndt_test"},
+        options={"name_day_types": ["kissa", "ruotsi", "suomi"]},
+    )
+    entry.add_to_hass(hass)
+    await hass.config_entries.async_setup(entry.entry_id)
+    await hass.async_block_till_done()
+    today = hass.states.get(TODAY)
+    assert today.state.startswith("Niko, Niilo")
+    assert today.state.endswith("Nikke, Nisse")
+    assert list(today.attributes)[2:5] == ["suomi", "ruotsi", "kissa"]
+
+
 async def test_swedish_names(
     hass: HomeAssistant,
     config_entry: MockConfigEntry,

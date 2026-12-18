@@ -13,7 +13,13 @@ from homeassistant.helpers.update_coordinator import DataUpdateCoordinator, Upda
 from homeassistant.util import dt as dt_util
 
 from .api import DayInfo, NimipaivatApi, NimipaivatAuthError, NimipaivatError
-from .const import CONF_NAME_DAY_TYPES, DEFAULT_NAME_DAY_TYPES, DOMAIN, UPDATE_INTERVAL
+from .const import (
+    CONF_NAME_DAY_TYPES,
+    DEFAULT_NAME_DAY_TYPES,
+    DOMAIN,
+    NAME_DAY_TYPES,
+    UPDATE_INTERVAL,
+)
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -48,10 +54,11 @@ class NimipaivatCoordinator(DataUpdateCoordinator[NimipaivatData]):
 
     @property
     def name_day_types(self) -> list[str]:
-        """Return the calendars the user selected."""
-        return list(
+        """Return the selected calendars in almanac order, not in click order."""
+        selected = set(
             self.config_entry.options.get(CONF_NAME_DAY_TYPES, DEFAULT_NAME_DAY_TYPES)
         )
+        return [name_type for name_type in NAME_DAY_TYPES if name_type in selected]
 
     @property
     def language(self) -> str:
