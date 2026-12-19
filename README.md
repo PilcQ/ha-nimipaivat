@@ -126,6 +126,7 @@ Kortti asentuu integraation mukana, eikä sitä tarvitse lisätä resursseihin. 
 ```yaml
 type: custom:nimipaiva-card
 # display: icons                          # icons, labels, both tai list
+# show_date: true                         # päivämäärä otsikossa
 # title: Nimipäivät                       # otsikko, oletuksena käyttöliittymän kielellä
 # today_entity: sensor.nimipaivat_nimipaivat_tanaan
 # tomorrow_entity: sensor.nimipaivat_nimipaivat_huomenna
@@ -137,6 +138,7 @@ type: custom:nimipaiva-card
 |---|---|---|
 | `display` | `icons` | Miten eri kalenterien nimet erotetaan, kun valittuna on useampi kalenteri: `icons` = oma rivi ja pieni harmaa kuvake (kalenterin nimi näkyy, kun osoitin on kuvakkeen päällä), `labels` = oma rivi ja kalenterin nimi tekstinä, `both` = kuvake ja teksti, `list` = kaikki nimet yhdessä listassa kuten ennen |
 | `title` | Nimipäivät / Namnsdagar / Name days | Kortin otsikko |
+| `show_date` | `true` | Näyttää tämän päivän päivämäärän otsikossa, esim. *Nimipäivät 20.12.2026*. Muoto tulee Home Assistant -profiilisi päivämäärämuodosta (**Profiili → Yleiset → Päivämäärän muoto**). `false` piilottaa päivämäärän. |
 | `today_entity` | löydetään itse | Tämän päivän nimipäiväsensori |
 | `tomorrow_entity` | löydetään itse | Huomisen nimipäiväsensori |
 | `flag_day_entity` | löydetään itse | Liputuspäivän binäärisensori |
@@ -146,7 +148,7 @@ Kun valittuna on useampi kalenteri, kortti näyttää jokaisen kalenterin nimet 
 
 <p align="center"><img src="docs/images/nimipaiva-card-calendars.png" alt="Kortti, jossa kaikki kalenterit on valittu" width="400"></p>
 
-Kortti löytää integraation entiteetit itse. Se näyttää tämän päivän ja huomisen nimet sekä liputus- ja juhlapäivän, kun sellainen on. Teksti on suomeksi, ruotsiksi tai englanniksi käyttöliittymän kielen mukaan. Kuva kortista on [yllä](#mitä-integraatio-tekee).
+Kortti löytää integraation entiteetit itse. Otsikossa on tämän päivän päivämäärä. Kortti näyttää tämän päivän ja huomisen nimet sekä liputus- ja juhlapäivän, kun sellainen on. Teksti on suomeksi, ruotsiksi tai englanniksi käyttöliittymän kielen mukaan. Kuva kortista on [yllä](#mitä-integraatio-tekee).
 
 ## Valmiit automaatiot (blueprintit)
 

@@ -29,6 +29,23 @@ const TEXTS = {
   },
 };
 
+// Format a YYYY-MM-DD date the way the user chose in their Home Assistant profile
+// (hass.locale.date_format: language, system, DMY, MDY or YMD), like the frontend does.
+function formatDate(iso, locale) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+  if (!match) return "";
+  const date = new Date(Date.UTC(+match[1], +match[2] - 1, +match[3]));
+  const format = locale?.date_format || "language";
+  const language = format === "system" ? undefined : locale?.language || "fi";
+  const formatter = new Intl.DateTimeFormat(language, { year: "numeric", month: "numeric", day: "numeric", timeZone: "UTC" });
+  if (!["DMY", "MDY", "YMD"].includes(format)) return formatter.format(date);
+  const parts = formatter.formatToParts(date);
+  const value = (type) => parts.find((part) => part.type === type)?.value;
+  const separator = parts.find((part) => part.type === "literal")?.value ?? ".";
+  const order = { DMY: ["day", "month", "year"], MDY: ["month", "day", "year"], YMD: ["year", "month", "day"] }[format];
+  return order.map(value).join(separator);
+}
+
 function escapeHtml(value) {
   return String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 }
@@ -104,7 +121,8 @@ class NimipaivaCard extends HTMLElement {
     if (holiday && holiday.state === "on" && !(flag && flag.state === "on" && flag.attributes.day_name === holiday.attributes.day_name)) {
       extra += `<div class="extra"><ha-icon icon="mdi:party-popper"></ha-icon>${escapeHtml(holiday.attributes.day_name)}</div>`;
     }
-    const title = this._config.title ?? t.title;
+    const date = this._config.show_date === false ? "" : formatDate(today?.attributes?.date, hass.locale);
+    const title = [this._config.title ?? t.title, date].filter(Boolean).join(" ");
     this.innerHTML = `
       <ha-card header="${escapeHtml(title)}">
         <style>
