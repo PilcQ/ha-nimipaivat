@@ -26,6 +26,8 @@
 > [!IMPORTANT]
 > Integraatio tarvitsee oman, henkilökohtaisen API-avaimen almanakkatoimiston nimipäivärajapintaan. Avain on maksuton pienelle käytölle (alle 100 käyttäjää). Jokainen Home Assistant -asennus käyttää omaa avaintaan, eikä avainta saa jakaa muille.
 
+> 🌐 **Esittely kuvien kanssa:** [mitä integraatio tekee ja miten saat sen käyttöön](https://www.kulppalabs.fi/home-assistant/nimipaivat/) (Kulppa Labs)
+
 ## Mitä integraatio tekee
 
 <p align="center"><img src="docs/images/nimipaiva-card.png" alt="Nimipäivä-kortti: suomalaiset, suomenruotsalaiset, koirien ja kissojen nimet omilla riveillään" width="400"></p>
@@ -244,6 +246,8 @@ pytest
 Testit käyttävät tallennettuja vastauksia, eivätkä ne tarvitse API-avainta.
 
 ## Tuki
+
+Lisää integraatioita ja puhelinsovelluksia: [Kulppa Labs](https://www.kulppalabs.fi/home-assistant/).
 
 Jos löydät virheen tai sinulla on idea, avaa [issue](https://github.com/PilcQ/ha-nimipaivat/issues). Jos integraatio on sinulle hyödyllinen, voit tarjota kahvit:
 
