@@ -151,7 +151,8 @@ class NimipaivaCard extends HTMLElement {
   }
 }
 
-if (!customElements.get("nimipaiva-card")) {
+const registerCard = () => {
+  if (customElements.get("nimipaiva-card")) return;
   customElements.define("nimipaiva-card", NimipaivaCard);
   window.customCards = window.customCards || [];
   window.customCards.push({
@@ -160,4 +161,12 @@ if (!customElements.get("nimipaiva-card")) {
     description: "Today's and tomorrow's Finnish name days",
     documentationURL: "https://github.com/PilcQ/ha-nimipaivat",
   });
+};
+
+// Home Assistant swaps window.customElements for its own registry while it starts, and a
+// card defined before that is lost ("Custom element doesn't exist"). So wait for the app.
+if (document.querySelector("home-assistant") && !customElements.get("home-assistant")) {
+  customElements.whenDefined("home-assistant").then(registerCard);
+} else {
+  registerCard();
 }
