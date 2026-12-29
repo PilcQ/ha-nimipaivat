@@ -44,7 +44,7 @@ class NimipaivatConfigFlow(ConfigFlow, domain=DOMAIN):
 
     async def _async_validate_key(self, api_key: str) -> str | None:
         """Return an error key, or None when the API key works."""
-        api = NimipaivatApi(async_get_clientsession(self.hass), api_key)
+        api = NimipaivatApi(self.hass, async_get_clientsession(self.hass), api_key)
         try:
             await api.async_validate()
         except NimipaivatAuthError:
