@@ -8,6 +8,8 @@ from datetime import date
 from typing import Any
 
 import aiohttp
+from homeassistant.core import HomeAssistant
+from homeassistant.util.json import json_loads
 
 from .const import API_BASE_URL, API_PER_PAGE, API_TIMEOUT
 
@@ -52,8 +54,11 @@ class DayInfo:
 class NimipaivatApi:
     """Small async client for the name day API."""
 
-    def __init__(self, session: aiohttp.ClientSession, api_key: str) -> None:
+    def __init__(
+        self, hass: HomeAssistant, session: aiohttp.ClientSession, api_key: str
+    ) -> None:
         """Initialize the client."""
+        self._hass = hass
         self._session = session
         self._api_key = api_key
 
@@ -85,7 +90,13 @@ class NimipaivatApi:
                     raise NimipaivatConnectionError(
                         f"API returned HTTP {response.status}"
                     )
-                data = await response.json(content_type=None)
+                raw = await response.read()
+            # Parsed outside the event loop.
+            data = (
+                await self._hass.async_add_executor_job(json_loads, raw)
+                if raw.strip()
+                else None
+            )
         except NimipaivatError:
             raise
         except TimeoutError as err:

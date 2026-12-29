@@ -39,7 +39,7 @@ async def async_setup(hass: HomeAssistant, config: ConfigType) -> bool:
 
 async def async_setup_entry(hass: HomeAssistant, entry: NimipaivatConfigEntry) -> bool:
     """Set up Nimipäivät from a config entry."""
-    api = NimipaivatApi(async_get_clientsession(hass), entry.data[CONF_API_KEY])
+    api = NimipaivatApi(hass, async_get_clientsession(hass), entry.data[CONF_API_KEY])
     coordinator = NimipaivatCoordinator(hass, entry, api)
     await coordinator.async_config_entry_first_refresh()
     entry.runtime_data = coordinator
