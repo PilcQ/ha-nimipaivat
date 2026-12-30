@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from homeassistant.config_entries import SOURCE_USER
+from homeassistant.config_entries import SOURCE_REAUTH, SOURCE_USER, ConfigEntryState
 from homeassistant.const import CONF_API_KEY
 from homeassistant.core import HomeAssistant
 from homeassistant.data_entry_flow import FlowResultType
@@ -12,7 +12,13 @@ from pytest_homeassistant_custom_component.test_util.aiohttp import AiohttpClien
 
 from custom_components.nimipaivat.const import CONF_NAME_DAY_TYPES, DOMAIN
 
-from .conftest import TEST_KEY, TODAY_URL
+from .conftest import (
+    SEARCH_URL,
+    TEST_KEY,
+    TODAY_URL,
+    load_fixture,
+    search_side_effect,
+)
 
 
 async def test_user_flow(hass: HomeAssistant, mock_api: AiohttpClientMocker) -> None:
@@ -151,6 +157,62 @@ async def test_reauth(
     assert result["type"] is FlowResultType.ABORT
     assert result["reason"] == "reauth_successful"
     assert setup_integration.data[CONF_API_KEY] == "ndt_fresh"
+
+
+async def _setup_with_rejected_key(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+) -> None:
+    """Start with an entry whose setup failed because the key was rejected."""
+    aioclient_mock.get(TODAY_URL, status=401)
+    config_entry.add_to_hass(hass)
+    assert not await hass.config_entries.async_setup(config_entry.entry_id)
+    await hass.async_block_till_done()
+    assert config_entry.state is ConfigEntryState.SETUP_ERROR
+
+    # The new key works.
+    aioclient_mock.clear_requests()
+    aioclient_mock.get(TODAY_URL, json=load_fixture("today_2026-12-06.json"))
+    aioclient_mock.post(SEARCH_URL, side_effect=search_side_effect)
+
+
+async def test_reauth_after_failed_setup(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+) -> None:
+    """Test a new key recovers an entry whose setup failed, without a restart."""
+    await _setup_with_rejected_key(hass, config_entry, aioclient_mock)
+    flows = hass.config_entries.flow.async_progress_by_handler(DOMAIN)
+    assert len(flows) == 1
+    assert flows[0]["context"]["source"] == SOURCE_REAUTH
+
+    result = await hass.config_entries.flow.async_configure(
+        flows[0]["flow_id"], {CONF_API_KEY: "ndt_fresh"}
+    )
+    await hass.async_block_till_done()
+    assert result["type"] is FlowResultType.ABORT
+    assert result["reason"] == "reauth_successful"
+    assert config_entry.data[CONF_API_KEY] == "ndt_fresh"
+    assert config_entry.state is ConfigEntryState.LOADED
+    assert hass.states.get("sensor.nimipaivat_name_days_today") is not None
+
+
+async def test_reconfigure_after_failed_setup(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+) -> None:
+    """Test reconfigure also recovers an entry whose setup failed."""
+    await _setup_with_rejected_key(hass, config_entry, aioclient_mock)
+    result = await config_entry.start_reconfigure_flow(hass)
+    result = await hass.config_entries.flow.async_configure(
+        result["flow_id"], {CONF_API_KEY: "ndt_new_key"}
+    )
+    await hass.async_block_till_done()
+    assert result["reason"] == "reconfigure_successful"
+    assert config_entry.state is ConfigEntryState.LOADED
 
 
 async def test_options(hass: HomeAssistant, setup_integration: MockConfigEntry) -> None:

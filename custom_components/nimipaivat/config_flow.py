@@ -6,7 +6,12 @@ from collections.abc import Mapping
 import logging
 from typing import Any
 
-from homeassistant.config_entries import ConfigFlow, ConfigFlowResult, OptionsFlow
+from homeassistant.config_entries import (
+    ConfigFlow,
+    ConfigFlowResult,
+    OptionsFlow,
+    OptionsFlowWithReload,
+)
 from homeassistant.const import CONF_API_KEY
 from homeassistant.core import callback
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
@@ -100,7 +105,9 @@ class NimipaivatConfigFlow(ConfigFlow, domain=DOMAIN):
             if error := await self._async_validate_key(api_key):
                 errors["base"] = error
             else:
-                return self.async_update_and_abort(
+                # Reload explicitly: after a failed setup there is no
+                # update listener to do it.
+                return self.async_update_reload_and_abort(
                     entry, data_updates={CONF_API_KEY: api_key}
                 )
         return self.async_show_form(
@@ -138,8 +145,8 @@ class NimipaivatConfigFlow(ConfigFlow, domain=DOMAIN):
         return NimipaivatOptionsFlow()
 
 
-class NimipaivatOptionsFlow(OptionsFlow):
-    """Choose which calendars are shown."""
+class NimipaivatOptionsFlow(OptionsFlowWithReload):
+    """Choose which calendars are shown; the entry reloads when they change."""
 
     async def async_step_init(
         self, user_input: dict[str, Any] | None = None

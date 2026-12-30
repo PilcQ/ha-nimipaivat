@@ -52,16 +52,8 @@ async def async_setup_entry(hass: HomeAssistant, entry: NimipaivatConfigEntry) -
     entry.async_on_unload(
         async_track_time_change(hass, _midnight, hour=0, minute=0, second=10)
     )
-    entry.async_on_unload(entry.add_update_listener(_async_update_listener))
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
-
-
-async def _async_update_listener(
-    hass: HomeAssistant, entry: NimipaivatConfigEntry
-) -> None:
-    """Reload when the options or the API key change."""
-    await hass.config_entries.async_reload(entry.entry_id)
 
 
 async def async_unload_entry(hass: HomeAssistant, entry: NimipaivatConfigEntry) -> bool:
