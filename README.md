@@ -15,7 +15,7 @@
   <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=PilcQ&repository=ha-nimipaivat&category=integration"><img src="https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg?logo=home-assistant" alt="Marketplace"></a>
   <a href="https://github.com/PilcQ/ha-nimipaivat/releases"><img src="https://img.shields.io/github/v/release/PilcQ/ha-nimipaivat?include_prereleases&label=release" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/PilcQ/ha-nimipaivat" alt="License"></a>
-  <a href="https://www.home-assistant.io/"><img src="https://img.shields.io/badge/Home%20Assistant-2025.2%2B-41BDF5?logo=home-assistant" alt="Home Assistant"></a>
+  <a href="https://www.home-assistant.io/"><img src="https://img.shields.io/badge/Home%20Assistant-2025.8%2B-41BDF5?logo=home-assistant" alt="Home Assistant"></a>
   <a href="https://analytics.home-assistant.io/custom_integrations.json"><img src="https://img.shields.io/badge/dynamic/json?color=41BDF5&logo=home-assistant&label=installations&cacheSeconds=15600&url=https://analytics.home-assistant.io/custom_integrations.json&query=$.nimipaivat.total" alt="Installations"></a>
   <a href="https://github.com/PilcQ/ha-nimipaivat/commits/main"><img src="https://img.shields.io/github/last-commit/PilcQ/ha-nimipaivat" alt="Last commit"></a>
   <a href="https://github.com/PilcQ/ha-nimipaivat/issues"><img src="https://img.shields.io/github/issues/PilcQ/ha-nimipaivat" alt="Issues"></a>

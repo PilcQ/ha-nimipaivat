@@ -1,7 +1,7 @@
 {
   "name": "Nimipäivät",
   "country": "FI",
-  "homeassistant": "2025.2.0",
+  "homeassistant": "2025.8.0",
   "render_readme": true,
   "zip_release": true,
   "filename": "nimipaivat.zip"
