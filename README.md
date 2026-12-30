@@ -12,7 +12,7 @@
 <p align="center">
   <a href="https://github.com/PilcQ/ha-nimipaivat/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/PilcQ/ha-nimipaivat/validate.yml?branch=main&label=Validate&logo=github" alt="Validate"></a>
   <a href="https://github.com/PilcQ/ha-nimipaivat/actions/workflows/tests.yml"><img src="https://img.shields.io/github/actions/workflow/status/PilcQ/ha-nimipaivat/tests.yml?branch=main&label=Tests&logo=pytest" alt="Tests"></a>
-  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=PilcQ&repository=ha-nimipaivat&category=integration"><img src="https://img.shields.io/badge/Marketplace-Custom-41BDF5.svg?logo=home-assistant" alt="Marketplace"></a>
+  <a href="https://my.home-assistant.io/redirect/hacs_repository/?owner=PilcQ&repository=ha-nimipaivat&category=integration"><img src="https://img.shields.io/badge/Marketplace-Default-41BDF5.svg?logo=home-assistant" alt="Marketplace"></a>
   <a href="https://github.com/PilcQ/ha-nimipaivat/releases"><img src="https://img.shields.io/github/v/release/PilcQ/ha-nimipaivat?include_prereleases&label=release" alt="Release"></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/PilcQ/ha-nimipaivat" alt="License"></a>
   <a href="https://www.home-assistant.io/"><img src="https://img.shields.io/badge/Home%20Assistant-2025.8%2B-41BDF5?logo=home-assistant" alt="Home Assistant"></a>
@@ -58,9 +58,11 @@ Ilmainen taso riittää hyvin kotikäyttöön. Integraatio tekee noin 30 pyyntö
 
 [![Avaa Home Assistantissa](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=PilcQ&repository=ha-nimipaivat&category=integration)
 
-1. Avaa **Asetukset → Marketplace**.
-2. Lisää tämä repo mukautetuksi repoksi (⋮ → **Mukautetut repot**): `https://github.com/PilcQ/ha-nimipaivat`, tyyppi **Integraatio**.
-3. Asenna **Nimipäivät** ja käynnistä Home Assistant uudelleen.
+Nimipäivät löytyy Home Assistantin Marketplacesta. Se vaatii Home Assistant 2025.8:n tai uudemman.
+
+1. Avaa **Asetukset → Marketplace** tai paina yllä olevaa painiketta.
+2. Hae **Nimipäivät** ja asenna se.
+3. Käynnistä Home Assistant uudelleen.
 
 ### Käsin
 
@@ -234,7 +236,7 @@ Virheilmoitukseen voi liittää diagnostiikan: integraatiomerkinnän valikko (�
 
 ## In English
 
-Nimipäivät shows today's and tomorrow's Finnish name days (Finnish, Finland-Swedish, Sámi, Orthodox, historical, and pet calendars), plus binary sensors for flag days and public holidays. Data comes from the official University of Helsinki Almanac Office API. **Each installation needs its own free API key**, which you request from the [Almanac Office](https://almanakka.helsinki.fi/en/name-days/name-day-interface). The name lists are copyrighted, so the integration bundles no list and fetches only today and tomorrow. Add it under **Settings → Devices & services → Add integration → Nimipäivät**. A dashboard card (`custom:nimipaiva-card`) is bundled with the integration, and three automation blueprints (daily name days, a reminder for chosen names, flag day) can be imported from the README.
+Nimipäivät shows today's and tomorrow's Finnish name days (Finnish, Finland-Swedish, Sámi, Orthodox, historical, and pet calendars), plus binary sensors for flag days and public holidays. Data comes from the official University of Helsinki Almanac Office API. **Each installation needs its own free API key**, which you request from the [Almanac Office](https://almanakka.helsinki.fi/en/name-days/name-day-interface). The name lists are copyrighted, so the integration bundles no list and fetches only today and tomorrow. Install it from the Home Assistant Marketplace (**Settings → Marketplace**, search for Nimipäivät; Home Assistant 2025.8 or newer), restart, then add it under **Settings → Devices & services → Add integration → Nimipäivät**. A dashboard card (`custom:nimipaiva-card`) is bundled with the integration, and three automation blueprints (daily name days, a reminder for chosen names, flag day) can be imported from the README.
 
 ## Kehitys
 
