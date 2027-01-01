@@ -2,12 +2,14 @@
 
 from __future__ import annotations
 
+import asyncio
 from datetime import timedelta
 
 from freezegun.api import FrozenDateTimeFactory
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.const import STATE_OFF, STATE_ON, STATE_UNAVAILABLE, STATE_UNKNOWN
 from homeassistant.core import HomeAssistant
+import pytest
 from pytest_homeassistant_custom_component.common import (
     MockConfigEntry,
     async_fire_time_changed,
@@ -17,9 +19,19 @@ from pytest_homeassistant_custom_component.test_util.aiohttp import (
     AiohttpClientMockResponse,
 )
 
-from custom_components.nimipaivat.const import ATTRIBUTION, UPDATE_INTERVAL
+from custom_components.nimipaivat.const import (
+    ATTRIBUTION,
+    RETRY_INTERVAL,
+    UPDATE_INTERVAL,
+)
 
-from .conftest import EMPTY_SEARCH, SEARCH_URL, TODAY_URL, load_fixture
+from .conftest import (
+    EMPTY_SEARCH,
+    SEARCH_URL,
+    TODAY_URL,
+    load_fixture,
+    search_side_effect,
+)
 
 TODAY = "sensor.nimipaivat_name_days_today"
 TOMORROW = "sensor.nimipaivat_name_days_tomorrow"
@@ -270,3 +282,96 @@ async def test_unload(hass: HomeAssistant, setup_integration: MockConfigEntry) -
     """Test unloading the entry."""
     assert await hass.config_entries.async_unload(setup_integration.entry_id)
     assert setup_integration.state is ConfigEntryState.NOT_LOADED
+
+
+async def test_failed_update_retries_sooner(
+    hass: HomeAssistant,
+    setup_integration: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """Test a failed update is retried in 15 minutes, not in 6 hours."""
+    coordinator = setup_integration.runtime_data
+    assert coordinator.update_interval == UPDATE_INTERVAL
+    aioclient_mock.clear_requests()
+    aioclient_mock.get(TODAY_URL, status=503)
+    aioclient_mock.post(SEARCH_URL, status=503)
+    freezer.tick(UPDATE_INTERVAL + timedelta(seconds=1))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert hass.states.get(TODAY).state == STATE_UNAVAILABLE
+    assert coordinator.update_interval == RETRY_INTERVAL
+
+    # The API is back: the retry recovers and the normal interval returns.
+    aioclient_mock.clear_requests()
+    aioclient_mock.get(TODAY_URL, json=load_fixture("today_2026-12-06.json"))
+    aioclient_mock.post(SEARCH_URL, side_effect=search_side_effect)
+    freezer.tick(RETRY_INTERVAL + timedelta(seconds=1))
+    async_fire_time_changed(hass)
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert hass.states.get(TODAY).state != STATE_UNAVAILABLE
+    assert coordinator.update_interval == UPDATE_INTERVAL
+
+
+async def test_stalled_api_does_not_hang_setup(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+    monkeypatch: pytest.MonkeyPatch,
+    freezer: FrozenDateTimeFactory,
+) -> None:
+    """Test that an API that never answers ends in a retry, not a hang."""
+
+    async def stall(method, url, data):
+        # Time is frozen in the tests: move it on until the timeout hits.
+        while True:
+            freezer.tick(1)
+            await asyncio.sleep(0)
+
+    monkeypatch.setattr("custom_components.nimipaivat.coordinator.UPDATE_TIMEOUT", 5)
+    aioclient_mock.get(TODAY_URL, side_effect=stall)
+    aioclient_mock.post(SEARCH_URL, side_effect=stall)
+    config_entry.add_to_hass(hass)
+    async with asyncio.timeout(60):  # fails the test instead of hanging it
+        await hass.config_entries.async_setup(config_entry.entry_id)
+    assert config_entry.state is ConfigEntryState.SETUP_RETRY
+
+
+async def test_requests_run_at_the_same_time(
+    hass: HomeAssistant,
+    config_entry: MockConfigEntry,
+    aioclient_mock: AiohttpClientMocker,
+) -> None:
+    """Test that one refresh sends its requests in parallel, not one by one."""
+    running = 0
+    most = 0
+
+    async def counted(answer):
+        nonlocal running, most
+        running += 1
+        most = max(most, running)
+        for _ in range(10):  # let the other requests start
+            await asyncio.sleep(0)
+        running -= 1
+        return await answer
+
+    async def today(method, url, data):
+        return await counted(
+            asyncio.sleep(
+                0,
+                AiohttpClientMockResponse(
+                    method, url, json=load_fixture("today_2026-12-06.json")
+                ),
+            )
+        )
+
+    async def search(method, url, data):
+        return await counted(search_side_effect(method, url, data))
+
+    aioclient_mock.get(TODAY_URL, side_effect=today)
+    aioclient_mock.post(SEARCH_URL, side_effect=search)
+    config_entry.add_to_hass(hass)
+    assert await hass.config_entries.async_setup(config_entry.entry_id)
+    # today + 3 calendar collections + tomorrow's names
+    assert aioclient_mock.call_count == 5
+    assert most == 5

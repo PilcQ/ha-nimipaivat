@@ -214,7 +214,7 @@ Nimipäivä- ja kalenteritiedot: **Helsingin yliopiston almanakkatoimisto**, [Ni
 
 Suomalaiset ja suomenruotsalaiset nimipäiväluettelot ovat Helsingin yliopiston tekijänoikeudellisesti suojaamia. Siksi integraatio **ei sisällä nimipäiväluetteloa**, vaan hakee rajapinnasta vain tämän päivän ja huomisen tiedot käyttäjän omalla avaimella. Lähdemaininta näkyy jokaisen entiteetin attribuutioissa ja kortissa.
 
-Tiedot haetaan kuuden tunnin välein ja heti keskiyön jälkeen.
+Tiedot haetaan kuuden tunnin välein ja heti keskiyön jälkeen. Yksi päivitys tekee noin viisi hakua, jotka lähtevät yhtä aikaa, ja se keskeytyy viimeistään 45 sekunnissa, vaikka rajapinta ei vastaisi. Jos päivitys epäonnistuu, entiteetit ovat tilassa *ei käytettävissä* ja haku yritetään uudelleen 15 minuutin välein, kunnes se onnistuu. Home Assistant ei jää odottamaan rajapintaa.
 
 ## Vianetsintä
 

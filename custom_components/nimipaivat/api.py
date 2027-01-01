@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+from collections.abc import Awaitable
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
@@ -194,13 +195,21 @@ class NimipaivatApi:
     ) -> dict[date, dict[str, dict[str, Any]]]:
         """Return holidays, flag days and notable days of the given dates."""
         dates = f"date:[{','.join(day.isoformat() for day in days)}]"
-        result: dict[date, dict[str, dict[str, Any]]] = {}
-        for key, collection, extra in (
+        sources = (
             ("holiday", "holidays", " && in_short_list:=true"),
             ("flag_day", "flag_days", ""),
             ("notable_day", "notable_days", ""),
-        ):
-            for document in await self._search(collection, dates + extra):
+        )
+        # The three searches run at the same time.
+        found = await _gather(
+            *(
+                self._search(collection, dates + extra)
+                for _, collection, extra in sources
+            )
+        )
+        result: dict[date, dict[str, dict[str, Any]]] = {}
+        for (key, _, _), documents in zip(sources, found, strict=True):
+            for document in documents:
                 try:
                     item_date = date.fromisoformat(document["date"])
                 except (KeyError, TypeError, ValueError):
@@ -212,12 +221,21 @@ class NimipaivatApi:
         self, days: list[date], types: list[str], lang: str
     ) -> list[DayInfo]:
         """Return name days and calendar information for the given dates."""
-        today = await self.async_get_today(types)
-        calendar = await self.async_get_calendar(days)
+        # Every request runs at the same time, so a refresh takes about as long
+        # as the slowest one. The first day usually comes from the today
+        # endpoint; the others need a search.
+        today, calendar, *later = await _gather(
+            self.async_get_today(types),
+            self.async_get_calendar(days),
+            *(self.async_get_name_days(day, types) for day in days[1:]),
+        )
+        searched = dict(zip(days[1:], later, strict=True))
         result: list[DayInfo] = []
         for day in days:
             if today is not None and today[0] == day:
                 names = today[1]
+            elif day in searched:
+                names = searched[day]
             else:
                 names = await self.async_get_name_days(day, types)
             info = DayInfo(day=day, names=names)
@@ -230,6 +248,22 @@ class NimipaivatApi:
             info.notable_day = _name_of(items.get("notable_day"), lang)
             result.append(info)
         return result
+
+
+async def _gather(*aws: Awaitable[Any]) -> list[Any]:
+    """Run requests at the same time and wait for all of them.
+
+    Every request finishes (each has its own timeout) before an error is
+    raised, so none is left running. A rejected key wins over other errors.
+    """
+    results = await asyncio.gather(*aws, return_exceptions=True)
+    errors = [r for r in results if isinstance(r, BaseException)]
+    for error in errors:
+        if isinstance(error, NimipaivatAuthError):
+            raise error
+    if errors:
+        raise errors[0]
+    return results
 
 
 def _id_sort_key(document: dict[str, Any]) -> tuple[int, int, str]:
