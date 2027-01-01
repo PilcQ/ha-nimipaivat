@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from dataclasses import dataclass
 from datetime import timedelta
 import logging
@@ -18,7 +19,9 @@ from .const import (
     DEFAULT_NAME_DAY_TYPES,
     DOMAIN,
     NAME_DAY_TYPES,
+    RETRY_INTERVAL,
     UPDATE_INTERVAL,
+    UPDATE_TIMEOUT,
 )
 
 _LOGGER = logging.getLogger(__name__)
@@ -69,18 +72,23 @@ class NimipaivatCoordinator(DataUpdateCoordinator[NimipaivatData]):
         """Fetch data from the API."""
         today = dt_util.now().date()
         days = [today, today + timedelta(days=1)]
+        # Retry sooner until an update succeeds.
+        self.update_interval = RETRY_INTERVAL
         try:
-            today_info, tomorrow_info = await self.api.async_get_days(
-                days, self.name_day_types, self.language
-            )
+            async with asyncio.timeout(UPDATE_TIMEOUT):
+                today_info, tomorrow_info = await self.api.async_get_days(
+                    days, self.name_day_types, self.language
+                )
         except NimipaivatAuthError as err:
             raise ConfigEntryAuthFailed(
                 translation_domain=DOMAIN, translation_key="invalid_auth"
             ) from err
-        except NimipaivatError as err:
+        except (NimipaivatError, TimeoutError) as err:
+            error = "timeout" if isinstance(err, TimeoutError) else str(err)
             raise UpdateFailed(
                 translation_domain=DOMAIN,
                 translation_key="update_failed",
-                translation_placeholders={"error": str(err)},
+                translation_placeholders={"error": error},
             ) from err
+        self.update_interval = UPDATE_INTERVAL
         return NimipaivatData(today=today_info, tomorrow=tomorrow_info)

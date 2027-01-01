@@ -47,7 +47,9 @@ async def async_setup_entry(hass: HomeAssistant, entry: NimipaivatConfigEntry) -
     @callback
     def _midnight(now: datetime) -> None:
         """Refresh right after midnight, when the day changes."""
-        hass.async_create_task(coordinator.async_request_refresh())
+        entry.async_create_background_task(
+            hass, coordinator.async_request_refresh(), "nimipaivat_midnight_refresh"
+        )
 
     entry.async_on_unload(
         async_track_time_change(hass, _midnight, hour=0, minute=0, second=10)
